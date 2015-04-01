@@ -3,8 +3,7 @@
 O código deve possuir um cabeçalho no estilo:
 
 ```
- ##############################################################################
- #File: Nome do arquivo.extensao (Ex.: User.rb)
+ ###############################################################################File: Nome do arquivo.extensao (Ex.: User.rb)
  #Purpose: Propósito da classe (Ex.: Esta classe modela todos os usuários)
  #Notice: Direitos Autorais (Ex.: (c) TEM-DF. Todos Direitos Reservados)
  ##############################################################################
@@ -100,9 +99,9 @@ Exemplo real:
 # good 
 ruby
 quantity = Medic.all.where(speciality: speciality,             
-                       work_unit_id: id_work_unit
-                              )
-quanty .size 
+                           work_unit_id: id_work_unit)
+                           .size
+
 ```
 
 * Quebrar antes do operador
@@ -114,8 +113,8 @@ ruby
   params_medic_record = { :name => row[3], 
                         :average => 0,
                         :registry => row[2],
-                          :speciality => row[4],
-                          :department => row[1]
+                        :speciality => row[4],
+                        :department => row[1]
                         } 
 
 ```
@@ -128,8 +127,8 @@ ruby
         :name => row[3], 
         :average => 0,
         :registry => row[2],
-          :speciality => row[4],
-          :department => row[1] 
+        :speciality => row[4],
+        :department => row[1] 
   } 
         
         # Como as hashs ficariam desorganizadas pela limitação do espaço aqui, ficou melhor
