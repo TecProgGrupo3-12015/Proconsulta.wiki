@@ -1,16 +1,98 @@
-## 1 - Cabeçalho
+## 1 - Classes & modules
 
-O código deve possuir um cabeçalho no estilo:
+* As classes deverão possuir cabeçalho contendo o nome do arquivo, uma breve descrição da classe, aviso sobre a licença do software, nome dos desenvolvedores e o endereço de onde foi desenvolvido o software. Não deve haver quebra de linha vazia entre o cabeçalho e a classe. Para outras regras de comentário, ver seção de comentário.
+
+``` ruby
+# File: password_resets_controller.rb (nome do arquivo)
+# Purpose of class: This class is a controller and contains action methods for 
+# password resets view.
+# This software follows GPL license.
+# TEM-DF Group
+# FGA-UnB Faculdade de Engenharias do Gama - Universidade de Brasília
+class PasswordResetsController < ApplicationController
+end
+```
+* `require` deve estar fora de `class`. Entre um `require` e uma `class` deve haver uma quebra de linha vazia.
+
+``` ruby
+require "work_unit"
+
+# File: medic.rb
+# Purpose of class: This class is a model and contains attributes,            
+# associations and business method for entity Medic.
+# This software follows GPL license.
+# TEM-DF Group
+# FGA-UnB Faculdade de Engenharias do Gama - Universidade de Brasília
+class Medic < ActiveRecord::Base
+end
 
 ```
-###############################################################################
-#File: Nome do arquivo.extensao (Ex.: User.rb)
-#Purpose: Propósito da classe (Ex.: Esta classe modela todos os usuários)
-#Notice: Direitos Autorais (Ex.: TEM-DF. Todos Direitos Reservados)
-###############################################################################
+
+* A classe deve ter a seguinte ordem de conteúdo
+
+``` ruby
+class Person
+  # extend and include go first
+  extend SomeModule
+  include AnotherModule
+
+  # inner classes
+  CustomErrorKlass = Class.new(StandardError)
+
+  # constants are next
+  SOME_CONSTANT = 20
+
+  # afterwards we have attribute macros
+  attr_reader :name
+
+  # followed by other macros (if any)
+  validates :name
+
+  # public class methods are next in line
+  def self.some_method
+  end
+
+  # followed by public instance methods
+  def some_method
+  end
+
+  # protected and private methods are grouped near the end
+  protected
+
+  def some_protected_method
+  end
+
+  private
+
+  def some_private_method
+  end
+end
+```
+* Preferir `module` que `class` se tiver apenas constantes, métodos e não tiver um contexto de objeto.
+``` ruby
+# bad
+class SomeClass
+  def self.some_method
+    # body omitted
+  end
+
+  def self.some_other_method
+  end
+end
+
+# good
+module SomeModule
+  module_function
+
+  def some_method
+    # body omitted
+  end
+
+  def some_other_method
+  end
+end
 ```
 
-Contendo o nome da classe, uma breve descrição da mesma e um aviso de direitos autorais, e após fechar o cabeçalho, quebre uma linha antes de iniciar a codificação.
 
 ##2 - Comentários
 
